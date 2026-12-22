@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>밤결 조명</title>
+<meta name="description" content="색을 고르고 불을 켜 보는 철제 테이블 조명, 밤결입니다.">
+<meta name="theme-color" content="#d9c9b4">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="top">
+<header><div class="w"><a class="logo" href="#top">밤결</a><nav aria-label="주요 메뉴"><a href="#goods">조명</a><a href="#news">소식</a><a href="#ask">구입 문의</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 색 이름과 색깔은 app.js 맨 아래쪽 COLORS 에서 고칩니다. -->
+<div class="stage">
+  <img src="lamp.jpg" alt="탁자 위에 켜 놓은 붉은 갓 조명">
+  <canvas id="cv" role="img" aria-label="끌어서 돌려볼 수 있는 조명 3D 모델"></canvas>
+  <div class="t"><h1 id="nm">둥근달</h1><p id="ds">둥근 갓이 빛을 아래로 모아 줍니다.</p><div class="sw" id="sw" role="group" aria-label="색상" hidden></div><div class="act"><button class="b on" id="lt" type="button" hidden>불 끄기</button><button class="b" id="buy" type="button">구입 문의</button></div></div>
+  <div class="turn" hidden><button type="button" aria-label="왼쪽으로 돌리기" data-r="-.6">←</button><button type="button" aria-label="오른쪽으로 돌리기" data-r=".6">→</button></div>
+</div>
+
+<!-- 조명: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="w" id="goods"><h2>어떤 밤을 켤까요?</h2><div class="goods" id="gd">
+  <article><img src="lamp-1.jpg" alt="둥근달 조명" width="640" height="640" loading="lazy"><h3>둥근달</h3><p class="d">둥근 갓이 빛을 아래로 모아 줍니다.</p><p class="p">89,000원</p><div class="r"><button class="b line" type="button" data-see="1">3D로 보기</button><button class="b" type="button" data-ask="둥근달">구입 문의</button></div></article>
+  <article><img src="lamp-2.jpg" alt="고깔 조명" width="640" height="640" loading="lazy"><h3>고깔</h3><p class="d">곧게 뻗은 갓이 책상 위를 넓게 비춥니다.</p><p class="p">79,000원</p><div class="r"><button class="b line" type="button" data-see="2">3D로 보기</button><button class="b" type="button" data-ask="고깔">구입 문의</button></div></article>
+  <article><img src="lamp-3.jpg" alt="작은북 조명" width="640" height="640" loading="lazy"><h3>작은북</h3><p class="d">깊은 갓이 눈부심을 막아 침실에 어울립니다.</p><p class="p">99,000원</p><div class="r"><button class="b line" type="button" data-see="3">3D로 보기</button><button class="b" type="button" data-ask="작은북">구입 문의</button></div></article>
+</div></section>
+
+<section class="mat" id="mat"><div class="w"><h2>오래 쓰고,<br>고쳐 쓰는 조명</h2><dl><div><dt>갓과 받침</dt><dd>분체 도장한 철</dd></div><div><dt>기둥</dt><dd>황동</dd></div><div><dt>전구</dt><dd>E26, 직접 교체 가능</dd></div><div><dt>크기</dt><dd>지름 28cm, 높이 38cm</dd></div></dl></div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>연말 배송 안내<span>12월 18일</span></summary><p>12월 28일까지 문의하신 조명은 올해 안에 보냅니다.</p></details>
+  <details><summary>갓만 따로 바꿀 수 있습니다<span>12월 8일</span></summary><p>쓰시던 조명의 갓 색을 바꾸고 싶다면 문의에 적어주세요.</p></details>
+</div></div></section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>불빛이 궁금하다면</h2><p>고르신 조명과 연락처를 남겨주세요. 재고와 배송일을 알려드립니다.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">조명<select name="kind" id="kind"><option>둥근달</option><option>고깔</option><option>작은북</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" maxlength="3000" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">문의 보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의가 접수됐습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+</main></div>
+<footer><div class="w">밤결. 홈페이지 예시를 위한 가상의 브랜드입니다.</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
